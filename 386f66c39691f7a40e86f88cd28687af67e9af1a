@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f8942f_e719e1d1",
+        "filename": "embdrv/sbc/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-05-09T18:25:22Z",
+      "side": 1,
+      "message": "Add cflags to sbc_decoder instead?",
+      "revId": "386f66c39691f7a40e86f88cd28687af67e9af1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
