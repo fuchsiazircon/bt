@@ -155,7 +155,7 @@ Declarations of codec functions, data types, and macros.
 @{
 */
 
-typedef int16_t SBC_BUFFER_T;
+typedef uint16_t SBC_BUFFER_T;
 
 /** Used internally. */
 typedef struct {
