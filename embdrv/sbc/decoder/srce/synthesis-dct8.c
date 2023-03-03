@@ -61,16 +61,16 @@
  * @return  A signed 32-bit value corresponding to the 32 most significant bits
  * of the 64-bit product of u and v.
  */
-INLINE int32_t default_mul_32s_32s_hi(int32_t u, int32_t v) {
+INLINE uint32_t default_mul_32s_32s_hi(int32_t u, int32_t v) {
   uint32_t u0, v0;
-  int32_t u1, v1, w1, w2, t;
+  uint32_t u1, v1, w1, w2, t;
 
   u0 = u & 0xFFFF;
   u1 = u >> 16;
   v0 = v & 0xFFFF;
   v1 = v >> 16;
   t = u0 * v0;
-  t = u1 * v0 + ((uint32_t)t >> 16);
+  t = u1 * v0 + (t >> 16);
   w1 = t & 0xFFFF;
   w2 = t >> 16;
   w1 = u0 * v1 + w1;
@@ -253,11 +253,11 @@ PRIVATE void dct2_8(SBC_BUFFER_T* RESTRICT out, int32_t const* RESTRICT in) {
   (y) = (x) - ((y) << 1);
 #define FIX_MULT_DCT(K, x) (MUL_32S_32S_HI(K, x) << 2)
 
-  int32_t L00, L01, L02, L03, L04, L05, L06, L07;
-  int32_t L25;
+  uint32_t L00, L01, L02, L03, L04, L05, L06, L07;
+  uint32_t L25;
 
-  int32_t in0, in1, in2, in3;
-  int32_t in4, in5, in6, in7;
+  uint32_t in0, in1, in2, in3;
+  uint32_t in4, in5, in6, in7;
 
 #if DCTII_8_SHIFT_IN != 0
   in0 = SCALE(in[0], DCTII_8_SHIFT_IN);
