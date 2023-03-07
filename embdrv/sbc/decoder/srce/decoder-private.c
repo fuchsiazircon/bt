@@ -36,6 +36,7 @@ This file drives SBC decoding.
 
 #include <stdio.h>
 #include "oi_bitstream.h"
+#include "oi_codec_sbc.h"
 #include "oi_codec_sbc_private.h"
 
 OI_CHAR* const OI_Codec_Copyright =
@@ -90,7 +91,20 @@ INLINE void OI_SBC_ReadHeader(OI_CODEC_SBC_COMMON_CONTEXT* common,
   OI_CODEC_SBC_FRAME_INFO* frame = &common->frameInfo;
   uint8_t d1;
 
-  OI_ASSERT(data[0] == OI_SBC_SYNCWORD || data[0] == OI_SBC_ENHANCED_SYNCWORD);
+  OI_ASSERT(data[0] == OI_SBC_SYNCWORD || data[0] == OI_SBC_ENHANCED_SYNCWORD || data[0] == OI_SBC_WBS_SYNCWORD);
+
+  if (data[0] == OI_SBC_WBS_SYNCWORD) {
+    frame->enhanced = FALSE,
+    frame->freqIndex = SBC_FREQ_16000;
+    frame->mode = SBC_MONO;
+    frame->subbands = SBC_SUBBANDS_8;
+    frame->blocks = SBC_BLOCKS_15;
+    frame->alloc = SBC_LOUDNESS;
+    frame->bitpool = 26;
+    OI_SBC_ExpandFrameFields(&common->frameInfo);
+    frame->crc = data[3];
+    return;
+  }
 
   /* Avoid filling out all these strucutures if we already remember the values
    * from last time. Just in case we get a stream corresponding to data[1] ==

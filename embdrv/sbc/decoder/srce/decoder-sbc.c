@@ -29,6 +29,7 @@
 /**@{*/
 
 #include "oi_bitstream.h"
+#include "oi_codec_sbc.h"
 #include "oi_codec_sbc_private.h"
 
 #define SPECIALIZE_READ_SAMPLES_JOINT
@@ -76,7 +77,7 @@ PRIVATE OI_STATUS FindSyncword(OI_CODEC_SBC_DECODER_CONTEXT* context,
     return OI_CODEC_SBC_NO_SYNCWORD;
   }
 #else   // SBC_ENHANCED
-  while (*frameBytes && (**frameData != OI_SBC_SYNCWORD)) {
+  while (*frameBytes && ((**frameData != OI_SBC_SYNCWORD) && (**frameData != OI_SBC_WBS_SYNCWORD))) {
     (*frameBytes)--;
     (*frameData)++;
   }
@@ -342,6 +343,11 @@ OI_STATUS OI_CODEC_SBC_DecodeFrame(OI_CODEC_SBC_DECODER_CONTEXT* context,
     *frameBytes -= framelen;
   }
   TRACE(("-OI_CODEC_SBC_DecodeFrame: %d", status));
+
+  if (context->common.frameInfo.blocks == SBC_BLOCKS_15) {
+    // mSBC for HFP. There is one byte of zero padding.
+    *frameBytes -= 1;
+  }
 
   return status;
 }
