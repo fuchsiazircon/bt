@@ -16,6 +16,41 @@
       "message": "Hi Marie, was this review still required or were you planning on cherry picking the changes using the third_party import pin process?",
       "revId": "86d8530afa25237766cd1c0a48c52b2e96aa5477",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e07424_849fc9f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17275
+      },
+      "writtenOn": "2023-03-30T14:51:43Z",
+      "side": 1,
+      "message": "This isn\u0027t required anymore, but I\u0027m keeping it here to have it available for testing until the new repo gets imported.",
+      "parentUuid": "4513516f_7ed2aaab",
+      "revId": "86d8530afa25237766cd1c0a48c52b2e96aa5477",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0015fd_f1288bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17275
+      },
+      "writtenOn": "2023-03-30T14:51:43Z",
+      "side": 1,
+      "message": "Will be handling this via importing the new repository location at a point past these patches upstream.",
+      "revId": "86d8530afa25237766cd1c0a48c52b2e96aa5477",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
